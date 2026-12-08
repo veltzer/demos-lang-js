@@ -4,7 +4,8 @@ import java.io.Serializable;
 
 public class User implements Serializable {
 	private static final long serialVersionUID = -6553913744959803509L;
-		private String userName, sessionId;
+		private String userName;
+		private String sessionId;
 
 		public String getUserName() {
 			return userName;
