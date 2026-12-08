@@ -13,10 +13,16 @@ import org.jwebsocket.kit.WebSocketServerEvent;
 import org.jwebsocket.listener.WebSocketServerTokenEvent;
 import org.jwebsocket.listener.WebSocketServerTokenListener;
 import org.jwebsocket.token.Token;
+import java.text.ParseException;
 
 public class ChatServerListener implements WebSocketServerTokenListener {
-	private DateFormat dateFormat;
 	private static List<ChatMessage> messages;
+	private DateFormat dateFormat;
+
+	public ChatServerListener() {
+		dateFormat = new SimpleDateFormat("yyyy-mm-dd hh:MM:ss");
+		messages = new Vector<ChatMessage>();
+	}
 
 	public static List<ChatMessage> getMessages() {
 		return messages;
@@ -24,11 +30,6 @@ public class ChatServerListener implements WebSocketServerTokenListener {
 
 	public boolean add(ChatMessage e) {
 		return messages.add(e);
-	}
-
-	public ChatServerListener() {
-		dateFormat = new SimpleDateFormat("yyyy-mm-dd hh:MM:ss");
-		messages = new Vector<ChatMessage>();
 	}
 	
 	@Override
@@ -65,7 +66,7 @@ public class ChatServerListener implements WebSocketServerTokenListener {
 		}
 		try {
 			chatMessage.setDate(dateFormat.parse(json.getString("date")));
-		} catch (Exception e) {
+		} catch (JSONException | ParseException e) {
 			chatMessage.setDate(new Date());
 		}
 		chatMessage.setUser(user);
